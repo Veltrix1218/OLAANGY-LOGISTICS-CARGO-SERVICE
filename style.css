@@ -1,0 +1,436 @@
+/* ==========================================================================
+   OLAANGY LOGISTICS — PREMIUM STYLESHEET
+   Mobile-first. Breakpoints: 480 / 640 / 768 / 960 / 1200
+   Color system and type scale defined once as variables — don't hardcode
+   hex values anywhere below this block, reference the variables.
+   ========================================================================== */
+
+:root{
+  --primary:#0B6B3A;      /* Forest Green   */
+  --secondary:#169C52;    /* Emerald Green  */
+  --accent:#F59E0B;       /* Amber Orange   */
+  --bg:#F8FAF8;           /* Soft White     */
+  --surface:#FFFFFF;      /* White          */
+  --text-dark:#1A1A1A;    /* Charcoal       */
+  --text-body:#5F6B63;    /* Slate Gray     */
+  --border:#E5E7EB;       /* Light Gray     */
+
+  --radius-sm:8px;
+  --radius:14px;
+  --radius-lg:20px;
+  --shadow:0 4px 20px rgba(11,107,58,0.08);
+  --shadow-lg:0 12px 40px rgba(11,107,58,0.14);
+  --transition:all .2s ease;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text-body);
+  font-size:16px;             /* never go below 16px on inputs — iOS auto-zooms on focus if you do */
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:'Space Grotesk','Inter',sans-serif;
+  color:var(--text-dark);
+  line-height:1.2;
+  font-weight:600;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;}
+input,select,textarea{font-family:inherit;font-size:16px;}
+
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px;}
+.section-heading{text-align:center;max-width:640px;margin:0 auto 36px;}
+.section-tag{
+  display:inline-block;color:var(--secondary);font-weight:700;
+  font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;
+}
+.section-heading h2{font-size:clamp(1.45rem,4.5vw,2.1rem);margin-bottom:10px;}
+.section-heading p{font-size:.92rem;color:var(--text-body);}
+section{padding:52px 0;}
+
+/* ==========================================================================
+   BUTTONS — kept intentionally compact. Tap target min 44px height (accessibility
+   floor) but padding stays tight so nothing looks bloated on a small screen.
+   ========================================================================== */
+.primary-btn,.secondary-btn,.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:10px;font-weight:600;font-size:.9rem;
+  min-height:46px;transition:var(--transition);white-space:nowrap;
+}
+.primary-btn,.btn{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(11,107,58,0.26);}
+.primary-btn:hover,.btn:hover{background:var(--secondary);transform:translateY(-2px);}
+.primary-btn:active,.btn:active{transform:translateY(0);}
+.secondary-btn{background:#fff;color:var(--primary);border:1.5px solid var(--border);}
+.secondary-btn:hover{border-color:var(--primary);transform:translateY(-2px);}
+.secondary-btn i{color:#25D366;}
+
+/* ==========================================================================
+   ANNOUNCEMENT BAR
+   ========================================================================== */
+.announcement-bar{background:var(--text-dark);color:#fff;overflow:hidden;padding:8px 0;}
+.announcement-track{display:flex;gap:36px;white-space:nowrap;width:max-content;animation:scrollBar 22s linear infinite;}
+.announcement-item{display:flex;align-items:center;gap:7px;font-size:.75rem;}
+.announcement-item i{color:var(--accent);}
+@keyframes scrollBar{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ==========================================================================
+   HEADER + NAV
+   ========================================================================== */
+.header{
+  background:rgba(248,250,248,.94);backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:200;border-bottom:1px solid var(--border);
+  transition:box-shadow .2s ease;
+}
+.header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,0.06);}
+.header .container{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;gap:12px;}
+.logo img{height:36px;width:auto;}
+.desktop-nav{display:none;}
+.nav-links{display:flex;gap:26px;}
+.nav-links a{font-weight:500;font-size:.9rem;color:var(--text-dark);transition:color .2s;}
+.nav-links a:hover{color:var(--primary);}
+
+/* Header CTA button — no class in your markup by default, this targets any
+   raw <button> that's a direct child of the header container as a fallback,
+   but add class="primary-btn" to it for reliability. */
+.header > .container > a > button,
+.header .primary-btn{display:none;}
+@media(min-width:960px){
+  .header > .container > a > button,
+  .header .primary-btn{display:inline-flex;}
+}
+
+.hamburger{
+  display:flex;flex-direction:column;justify-content:center;gap:5px;
+  width:42px;height:42px;border-radius:8px;background:var(--primary);
+  align-items:center;cursor:pointer;flex-shrink:0;
+}
+.hamburger span{width:20px;height:2px;background:#fff;border-radius:2px;transition:all .25s ease;}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.active span:nth-child(2){opacity:0;}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-nav{
+  max-height:0;overflow:hidden;background:var(--surface);
+  border-bottom:1px solid var(--border);transition:max-height .3s ease;
+}
+.mobile-nav.active{max-height:420px;}
+.mobile-nav .nav-links{flex-direction:column;gap:0;padding:8px 20px 16px;}
+.mobile-nav .nav-links li{border-top:1px solid var(--border);}
+.mobile-nav .nav-links a{display:block;padding:14px 4px;font-weight:600;}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero{
+  position:relative;padding:56px 0 44px;color:#1A1A1A;overflow:hidden;
+  background:linear-gradient(180deg,var(--primary) 0%,#0d5c33 100%);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle at 85% 20%,rgba(245,158,11,0.18),transparent 45%);
+}
+.hero-content{position:relative;z-index:2;text-align:center;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  padding:7px 14px;border-radius:999px;font-size:.72rem;font-weight:600;margin-bottom:16px;
+}
+.hero h1{color:#1A1A1A;font-size:clamp(1.75rem,7vw,3rem);margin-bottom:14px;letter-spacing:-.01em;}
+.hero-content p{color:#1A1A1A;font-size:.95rem;max-width:500px;margin:0 auto 24px;}
+.hero-buttons{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:0 auto 36px;}
+.hero-buttons .primary-btn{background:var(--accent);box-shadow:0 8px 20px rgba(245,158,11,.32);}
+.hero-buttons .primary-btn:hover{background:#e08c07;}
+.hero-buttons .secondary-btn{background:rgba(255,255,255,.95);}
+
+/* Your hero-stats markup nests each stat-card block inside the previous
+   .hero-stats div. This CSS assumes four SIBLING .stat-card elements
+   inside ONE .hero-stats wrapper — fix the nesting or this grid collapses. */
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.stat-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:14px 8px;text-align:center;
+}
+.stat-card i{color:var(--accent);font-size:1.1rem;margin-bottom:6px;}
+.stat-card h3{color:#;font-size:1.2rem;}
+.stat-card p{color:E5E7EB;font-size:.72rem;margin-top:2px;}
+
+/* ==========================================================================
+   ABOUT
+   ========================================================================== */
+.about-grid{display:grid;gap:28px;}
+.about-image img{border-radius:var(--radius);box-shadow:var(--shadow-lg);}
+.about-content h2{font-size:clamp(1.4rem,5vw,2rem);margin-bottom:12px;}
+.about-content > p{margin-bottom:18px;font-size:.92rem;}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
+.about-points div{display:flex;align-items:flex-start;gap:8px;font-size:.82rem;font-weight:600;color:var(--text-dark);}
+.about-points i{color:var(--secondary);margin-top:3px;flex-shrink:0;}
+
+/* ==========================================================================
+   SERVICES
+   ========================================================================== */
+.services{background:var(--surface);}
+.services-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+.service-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px 20px;transition:var(--transition);
+}
+.service-card:hover{border-color:var(--secondary);box-shadow:var(--shadow);transform:translateY(-3px);}
+.service-icon{
+  width:46px;height:46px;border-radius:12px;background:rgba(11,107,58,.1);
+  display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+}
+.service-icon i{color:var(--primary);font-size:1.15rem;}
+.service-card h3{font-size:1rem;margin-bottom:6px;}
+.service-card p{font-size:.85rem;}
+
+/* ==========================================================================
+   WHY CHOOSE US — handles both class="why-us" (recommended) and the
+   original class="why us" (two classes) so this works either way.
+   ========================================================================== */
+.why-us,.why.us{background:var(--primary);}
+.why-us .section-tag,.why.us .section-tag{color:var(--accent);}
+.why-us .section-heading h2,.why.us .section-heading h2{color:#fff;}
+.why-us .section-heading p,.why.us .section-heading p{color:rgba(255,255,255,.8);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.why-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:20px 14px;text-align:center;}
+.why-card i{color:var(--accent);font-size:1.3rem;margin-bottom:8px;}
+.why-card h3{color:#fff;font-size:.92rem;margin-bottom:4px;}
+.why-card p{color:rgba(255,255,255,.72);font-size:.76rem;}
+
+/* ==========================================================================
+   SHIPPING PROCESS
+   ========================================================================== */
+.process-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+.process-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;}
+.process-number{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.76rem;color:var(--accent);letter-spacing:.05em;margin-bottom:8px;}
+.process-card i{color:var(--primary);font-size:1.25rem;margin-bottom:10px;display:block;}
+.process-card h3{font-size:.98rem;margin-bottom:6px;}
+.process-card p{font-size:.84rem;}
+
+/* ==========================================================================
+   RECENT SHIPMENTS (image + video blocks as in your original markup)
+   ========================================================================== */
+.shipments{background:var(--surface);}
+.shipment-image,.shipment-video{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  margin-bottom:14px;position:relative;background:var(--primary);
+}
+.shipment-image img,.shipment-video video{width:100%;height:auto;display:block;}
+.video-label{
+  background:var(--text-dark);color:#fff;font-size:.8rem;font-weight:600;
+  padding:10px 14px;
+}
+
+/* ==========================================================================
+   COUNTRIES / INDUSTRIES
+   ========================================================================== */
+.industries{background:var(--surface);}
+.countries-grid,.industries-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.country-card,.industry-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:18px 10px;text-align:center;transition:var(--transition);
+}
+.country-card:hover,.industry-card:hover{border-color:var(--secondary);box-shadow:var(--shadow);}
+.country-card i,.industry-card i{color:var(--secondary);font-size:1.2rem;margin-bottom:6px;}
+.country-card h3,.industry-card h3{font-size:.82rem;font-weight:600;color:var(--text-dark);}
+
+/* ==========================================================================
+   REVIEWS — horizontal scroll-snap on mobile, grid on desktop
+   ========================================================================== */
+.review-summary{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px;}
+.rating-score h2{font-size:2.2rem;color:var(--primary);}
+.stars{color:var(--accent);letter-spacing:2px;font-size:.95rem;}
+.review-grid{
+  display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;
+  margin:0 -20px;padding-left:20px;padding-right:20px;
+}
+.review-grid::-webkit-scrollbar{height:5px;}
+.review-grid::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.review-card{
+  scroll-snap-align:start;flex:0 0 80%;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);padding:20px;
+}
+.review-card .stars{display:flex;justify-content:flex-start;margin-bottom:10px;}
+.review-card p{font-size:.86rem;margin-bottom:12px;}
+.review-card h4{font-size:.86rem;color:var(--text-dark);}
+
+/* ==========================================================================
+   FAQ
+   ========================================================================== */
+.faq-container{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px 16px;}
+summary{
+  font-weight:600;color:var(--text-dark);cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;font-size:.9rem;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:'+';font-size:1.25rem;color:var(--primary);font-weight:400;margin-left:10px;}
+details[open] summary::after{content:'−';}
+details p{margin-top:10px;font-size:.85rem;}
+
+/* ==========================================================================
+   QUOTE FORM — the money section. High-conversion notes:
+   - single column on mobile, no horizontal scanning
+   - labels sit above fields (fastest to scan on small screens)
+   - CTA button full-width and the only saturated-color element in the form
+   ========================================================================== */
+.quote{background:linear-gradient(180deg,var(--bg) 0%,#eef4ee 100%);}
+.contact-wrapper{display:flex;flex-direction:column;gap:22px;}
+.quote-form{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px 18px;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr;gap:14px;
+}
+.input-box label,.form-group label{
+  display:block;font-size:.7rem;font-weight:700;letter-spacing:.05em;
+  color:var(--text-dark);margin-bottom:6px;text-transform:uppercase;
+}
+.input-box input,.input-box select,.input-box textarea,.form-group input{
+  width:100%;padding:12px 13px;border:1.5px solid var(--border);border-radius:9px;
+  background:var(--bg);color:var(--text-dark);transition:border-color .2s;
+}
+.input-box input:focus,.input-box select:focus,.input-box textarea:focus,.form-group input:focus{
+  outline:none;border-color:var(--secondary);
+}
+.quote-form button[type="submit"],.quote-form .btn{width:100%;margin-top:2px;}
+.map-container{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);height:240px;border:1px solid var(--border);}
+.map-container iframe{width:100%;height:100%;border:0;}
+
+/* ==========================================================================
+   CONTACT INFO
+   ========================================================================== */
+.contact-info{background:var(--surface);}
+.info-card h3{margin-bottom:18px;font-size:1.1rem;}
+.contact-item{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);}
+.contact-item:last-child{border-bottom:none;}
+.contact-item i{
+  width:36px;height:36px;border-radius:10px;background:rgba(11,107,58,.1);
+  display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;
+}
+.contact-item h4{font-size:.76rem;color:var(--text-body);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.contact-item p{font-size:.9rem;color:var(--text-dark);font-weight:500;}
+
+/* ==========================================================================
+   NEWSLETTER
+   ========================================================================== */
+.newsletter{background:var(--primary);}
+.newsletter-box{text-align:center;color:#fff;max-width:460px;margin:0 auto;}
+.newsletter-box h2{color:#fff;font-size:1.4rem;margin-bottom:8px;}
+.newsletter-box p{color:rgba(255,255,255,.8);font-size:.88rem;margin-bottom:20px;}
+.newsletter-box form{display:flex;flex-direction:column;gap:10px;}
+.newsletter-box input{padding:12px 15px;border-radius:9px;border:none;font-size:.9rem;}
+.newsletter-box button{background:var(--accent);color:#fff;padding:12px;border-radius:9px;font-weight:700;}
+.newsletter-box button:hover{background:#e08c07;}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer{background:#0a1f14;color:rgba(255,255,255,.72);padding-top:44px;}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:28px;padding-bottom:28px;}
+.footer-brand img{height:32px;filter:brightness(0) invert(1);margin-bottom:10px;}
+.footer-brand p{font-size:.84rem;}
+.footer h3{color:#fff;font-size:.92rem;margin-bottom:12px;}
+.footer-link{display:flex;flex-direction:column;gap:9px;}
+.footer-link a{font-size:.85rem;}
+.footer-link a:hover{color:var(--accent);}
+.footer-column ul{display:flex;flex-direction:column;gap:9px;}
+.footer-column li{font-size:.85rem;}
+.footer-contact .contact-item{border:none;padding:0 0 12px;}
+.footer-contact .contact-item i{background:rgba(255,255,255,.08);color:var(--accent);width:32px;height:32px;font-size:.8rem;}
+.footer-contact .contact-item h4{color:rgba(255,255,255,.55);}
+.footer-contact .contact-item p{color:#fff;font-size:.83rem;}
+.footer-social{display:flex;gap:10px;flex-wrap:wrap;}
+.footer-social a,
+.footer-social .contact-item{
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;transition:background .2s;padding:0;
+}
+.footer-social a:hover,.footer-social .contact-item:hover{background:var(--secondary);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:16px 0;text-align:center;font-size:.76rem;}
+
+/* ==========================================================================
+   FLOATING WHATSAPP — add class="float-whatsapp" to the <a> in your HTML.
+   ========================================================================== */
+.float-whatsapp{
+  position:fixed;bottom:18px;right:18px;z-index:300;
+  width:54px;height:54px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;
+  box-shadow:0 8px 22px rgba(37,211,102,.45);animation:pulse 2.4s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(37,211,102,.5);}
+  70%{box-shadow:0 0 0 14px rgba(37,211,102,0);}
+  100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+/* ==========================================================================
+   SCROLL REVEAL — pairs with script.js IntersectionObserver
+   ========================================================================== */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+}
+
+/* ==========================================================================
+   BREAKPOINTS
+   ========================================================================== */
+
+/* Small phones — tighten up further so nothing crowds a 360px screen */
+@media(max-width:380px){
+  .container{padding:0 16px;}
+  .hero h1{font-size:1.6rem;}
+  .primary-btn,.secondary-btn,.btn{font-size:.85rem;padding:11px 18px;}
+}
+
+/* Large phones / small tablets */
+@media(min-width:480px){
+  .why-grid{grid-template-columns:repeat(4,1fr);}
+}
+
+/* Tablets */
+@media(min-width:640px){
+  .hero-buttons{flex-direction:row;max-width:none;justify-content:center;}
+  .about-points{grid-template-columns:1fr 1fr;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .process-grid{grid-template-columns:repeat(2,1fr);}
+  .countries-grid{grid-template-columns:repeat(3,1fr);}
+  .industries-grid{grid-template-columns:repeat(3,1fr);}
+  .review-card{flex:0 0 48%;}
+}
+
+/* Small desktop / large tablet */
+@media(min-width:768px){
+  section{padding:64px 0;}
+  .quote-form{grid-template-columns:1fr 1fr;}
+  .quote-form .input-box:has(textarea),
+  .quote-form button[type="submit"]{grid-column:1 / -1;}
+}
+
+/* Desktop */
+@media(min-width:960px){
+  section{padding:84px 0;}
+  .desktop-nav{display:block;}
+  .hamburger{display:none;}
+  .about-grid{grid-template-columns:1fr 1fr;align-items:center;gap:52px;}
+  .services-grid{grid-template-columns:repeat(4,1fr);}
+  .process-grid{grid-template-columns:repeat(4,1fr);}
+  .contact-wrapper{display:grid;grid-template-columns:1fr 1fr;align-items:start;}
+  .countries-grid{grid-template-columns:repeat(6,1fr);}
+  .industries-grid{grid-template-columns:repeat(6,1fr);}
+  .review-card{flex:0 0 31.5%;}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1.3fr .8fr;}
+}
+
+/* Large desktop */
+@media(min-width:1200px){
+  .container{padding:0 24px;}
+}
